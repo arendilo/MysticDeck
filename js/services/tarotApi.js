@@ -115,6 +115,7 @@ async function fetchDailyTarotCard() {
   const isReversed = Math.random() < 0.5;
   const orientation = isReversed ? "reversed" : "upright";
   const orientationLabel = isReversed ? "Reversed" : "Upright";
+  const meaningsDb = (typeof window !== "undefined" && window.ArcanaTarotMeanings) ? window.ArcanaTarotMeanings : null;
 
   try {
     const response = await fetch("https://tarotapi.dev/api/v1/cards/random?n=1", {
@@ -132,43 +133,58 @@ async function fetchDailyTarotCard() {
     }
 
     const cardData = data.cards[0];
-    const cardMeaning = isReversed 
-      ? (cardData.meaning_rev || "A reflection to review areas needing mindfulness and care.")
-      : (cardData.meaning_up || "Positive energy and opportunities available to embrace today.");
+    const matched = meaningsDb ? meaningsDb.findCardMeaning(cardData.name_short, cardData.name) : null;
+    const displayName = matched ? matched.name : cardData.name;
+    const details = matched ? (isReversed ? matched.reversed : matched.upright) : null;
 
-    const imagePath = getTarotCardImagePath(cardData.name);
-    const cardImageSVG = generateTarotCardSVG(cardData.name, isReversed);
+    const cardMeaning = details
+      ? details.summary
+      : (isReversed
+        ? (cardData.meaning_rev || "A reflection to review areas needing mindfulness and care.")
+        : (cardData.meaning_up || "Positive energy and opportunities available to embrace today."));
+
+    const imagePath = getTarotCardImagePath(displayName);
+    const cardImageSVG = generateTarotCardSVG(displayName, isReversed);
 
     return {
       success: true,
       card: {
-        name_short: cardData.name_short || "unknown",
-        name: cardData.name,
+        name_short: cardData.name_short || (matched ? matched.name_short : "unknown"),
+        name: displayName,
         orientation: orientation,
         orientationLabel: orientationLabel,
         isReversed: isReversed,
         image: imagePath,
         svgFallback: cardImageSVG,
         summary: cardMeaning,
-        reflection: {
-          career: isReversed 
-            ? `[Career & Study - Reversed]: ${cardData.name} suggests reviewing details carefully. Avoid rushing.`
-            : `[Career & Study - Upright]: ${cardData.name} brings positive focus to complete your goals today.`,
-          relationship: isReversed 
-            ? `[Relationships - Reversed]: Listen deeply and avoid making assumptions.`
-            : `[Relationships - Upright]: Warm energy to open honest dialog and strengthen empathy.`,
-          wellbeing: isReversed
-            ? `[Mental Wellbeing]: Allow your emotions to flow without self-judgment.`
-            : `[Mental Wellbeing]: Stay present in the moment (mindfulness) and appreciate your progress.`
-        }
+        reflection: details
+          ? {
+              career: details.career,
+              relationship: details.relationship,
+              wellbeing: details.wellbeing
+            }
+          : {
+              career: isReversed
+                ? `${displayName} reversed invites you to slow down and review your plans carefully before acting.`
+                : `${displayName} upright encourages steady focus and thoughtful action toward your goals.`,
+              relationship: isReversed
+                ? `Listen closely and clarify unspoken expectations before drawing conclusions.`
+                : `Open, honest communication strengthens empathy and understanding today.`,
+              wellbeing: isReversed
+                ? `Allow your emotions to surface gently without harsh self-judgment.`
+                : `Stay present and appreciate the small progress you have already made.`
+            }
       },
       source: "TarotAPI.dev"
     };
 
   } catch (error) {
     console.warn("⚠️ Using Local Deck:", error.message);
-    const randomIndex = Math.floor(Math.random() * LOCAL_TAROT_DECK.length);
-    const localCard = LOCAL_TAROT_DECK[randomIndex];
+    const fallbackDeck = (meaningsDb && meaningsDb.cards && meaningsDb.cards.length > 0)
+      ? meaningsDb.cards
+      : LOCAL_TAROT_DECK;
+    const randomIndex = Math.floor(Math.random() * fallbackDeck.length);
+    const localCard = fallbackDeck[randomIndex];
     const details = isReversed ? localCard.reversed : localCard.upright;
     const imagePath = getTarotCardImagePath(localCard.name);
     const cardImageSVG = generateTarotCardSVG(localCard.name, isReversed);
