@@ -6,7 +6,6 @@ let currentDrawnCard = null;
 let selectedMood = { emoji: "🌿", label: "Reflective", value: 4 };
 let generatedCustomerCode = null;
 let selectedReadingPackage = "3 Cards (Rp 10.000)";
-let vantaEffect = null;
 
 // DOM ELEMENTS
 let btnDrawCard, pullStatusText, cardDisplayArea, tarotCardInner, cardImage, cardTitle, cardSummary, orientationBadge;
@@ -17,37 +16,12 @@ let btnOpenHistory, historyModal, btnCloseHistory, historyListContainer;
 let btnOpenAuth, authBtnText, authModal, btnCloseAuth, btnGoogleAuth, authForm, authEmail, authPassword, authErrorMsg;
 
 document.addEventListener("DOMContentLoaded", () => {
-  initVantaBackground();
   initDOMReferences();
   initAuthObserver();
   initEventListeners();
   setupMoodPicker();
   setupPackageSelectors();
 });
-
-// INITIALIZE ANIMATED VANTA.FOG BACKGROUND
-function initVantaBackground() {
-  if (typeof window.VANTA !== "undefined" && typeof window.VANTA.FOG !== "undefined") {
-    try {
-      vantaEffect = window.VANTA.FOG({
-        el: "#vanta-bg",
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.00,
-        minWidth: 200.00,
-        highlightColor: 0x543a7e,
-        midtoneColor: 0x25291c,
-        lowlightColor: 0xffe099,
-        baseColor: 0x25291c,
-        speed: 1.20,
-        zoom: 0.90
-      });
-    } catch (e) {
-      console.warn("Vanta.js background initialization error:", e);
-    }
-  }
-}
 
 function initDOMReferences() {
   btnDrawCard = document.getElementById("btnDrawCard");
@@ -179,10 +153,10 @@ function renderDrawnCard(card) {
   }
 
   if (card.isReversed) {
-    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#543A7E] text-[#FFE099] border border-[#C8ADC0]/40";
+    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#3a2358] text-[#ffd66b] border border-[#cdb8e3]/40";
     orientationBadge.innerHTML = `<i class="fa-solid fa-rotate-left mr-1.5"></i> ${card.orientationLabel}`;
   } else {
-    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#25291C] text-[#FFE099] border border-[#FFE099]/40";
+    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#1d1628] text-[#ffd66b] border border-[#ffd66b]/40";
     orientationBadge.innerHTML = `<i class="fa-solid fa-sun mr-1.5"></i> ${card.orientationLabel}`;
   }
 
@@ -222,8 +196,8 @@ function setupPackageSelectors() {
   const pkgCards = document.querySelectorAll(".pricelist-card");
   pkgCards.forEach((card) => {
     card.addEventListener("click", () => {
-      pkgCards.forEach(c => c.classList.remove("border-[#FFE099]", "bg-[#543A7E]/90", "ring-2", "ring-[#FFE099]"));
-      card.classList.add("border-[#FFE099]", "bg-[#543A7E]/90", "ring-2", "ring-[#FFE099]");
+      pkgCards.forEach(c => c.classList.remove("is-selected"));
+      card.classList.add("is-selected");
       selectedReadingPackage = card.dataset.pkg || "3 Cards (Rp 10.000)";
     });
   });
@@ -254,7 +228,7 @@ async function handleSaveJournal() {
 
     if (res.success) {
       journalSaveStatus.textContent = `✅ Reflection saved (${res.storage})`;
-      journalSaveStatus.classList.add("text-[#FFE099]");
+      journalSaveStatus.classList.add("text-[#ffd66b]");
       setTimeout(() => { journalSaveStatus.textContent = ""; }, 4000);
     }
   } catch (err) {
@@ -289,7 +263,7 @@ function executeWARedirect() {
 function copyCustomerCodeToClipboard() {
   if (generatedCustomerCode) {
     navigator.clipboard.writeText(generatedCustomerCode);
-    btnCopyCode.innerHTML = `<i class="fa-solid fa-check text-[#FFE099]"></i> Copied!`;
+    btnCopyCode.innerHTML = `<i class="fa-solid fa-check text-[#ffd66b]"></i> Copied!`;
     setTimeout(() => {
       btnCopyCode.innerHTML = `<i class="fa-regular fa-copy mr-1"></i> Copy Code`;
     }, 2000);
@@ -299,35 +273,35 @@ function copyCustomerCodeToClipboard() {
 async function openHistoryDrawer() {
   if (!window.ArcanaJournal) return;
   historyModal.classList.remove("hidden");
-  historyListContainer.innerHTML = `<div class="text-center py-8 text-[#C8ADC0]"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><p class="text-xs">Loading reflection history...</p></div>`;
+  historyListContainer.innerHTML = `<div class="text-center py-8 text-[#cdb8e3]"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><p class="text-xs">Loading reflection history...</p></div>`;
 
   const journals = await window.ArcanaJournal.getUserJournals(currentUser);
   
   if (!journals || journals.length === 0) {
     historyListContainer.innerHTML = `
       <div class="text-center py-12 space-y-3">
-        <i class="fa-solid fa-book-open text-3xl text-[#C8ADC0]/50"></i>
-        <p class="text-sm text-[#C8ADC0]">No journal reflections found yet.</p>
-        <p class="text-xs text-[#C8ADC0]/70">Draw your daily card and record your reflection above.</p>
+        <i class="fa-solid fa-book-open text-3xl text-[#cdb8e3]/50"></i>
+        <p class="text-sm text-[#cdb8e3]">No journal reflections found yet.</p>
+        <p class="text-xs text-[#cdb8e3]/70">Draw your daily card and record your reflection above.</p>
       </div>`;
     return;
   }
 
   historyListContainer.innerHTML = journals.map(item => `
-    <div class="p-4 rounded-2xl bg-[#25291C]/80 border border-[#C8ADC0]/30 space-y-3">
-      <div class="flex items-center justify-between border-b border-[#C8ADC0]/20 pb-2">
-        <span class="text-[11px] font-mono text-[#FFE099]">${item.date || (item.createdAt ? item.createdAt.split('T')[0] : '')}</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#543A7E] text-[#FFE099] font-medium border border-[#C8ADC0]/30">
+    <div class="p-4 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 space-y-3">
+      <div class="flex items-center justify-between border-b border-[#cdb8e3]/20 pb-2">
+        <span class="text-[11px] font-mono text-[#ffd66b]">${item.date || (item.createdAt ? item.createdAt.split('T')[0] : '')}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#3a2358] text-[#ffd66b] font-medium border border-[#cdb8e3]/30">
           ${item.mood ? item.mood.emoji + ' ' + item.mood.label : '🌿 Reflective'}
         </span>
       </div>
 
       <div class="flex items-start space-x-3">
-        <img src="${item.card.image}" onerror="this.onerror=null; if(window.ArcanaTarotApi) this.src=window.ArcanaTarotApi.generateTarotCardSVG('${item.card.name.replace(/'/g, "\\'")}', ${item.card.isReversed || item.card.orientation === 'reversed'});" class="w-12 h-20 object-cover rounded-lg border border-[#FFE099]/30 shrink-0 ${item.card.orientation === 'reversed' ? 'rotate-180' : ''}">
+        <img src="${item.card.image}" onerror="this.onerror=null; if(window.ArcanaTarotApi) this.src=window.ArcanaTarotApi.generateTarotCardSVG('${item.card.name.replace(/'/g, "\\'")}', ${item.card.isReversed || item.card.orientation === 'reversed'});" class="w-12 h-20 object-cover rounded-lg border border-[#ffd66b]/30 shrink-0 ${item.card.orientation === 'reversed' ? 'rotate-180' : ''}">
         <div class="space-y-1 flex-grow">
-          <h4 class="text-sm font-bold text-[#FFE099]">${item.card.name}</h4>
-          <span class="text-[10px] text-[#C8ADC0] block">${item.card.orientationLabel || item.card.orientation}</span>
-          <p class="text-xs text-[#C8ADC0] line-clamp-3 italic font-light">"${item.journalText}"</p>
+          <h4 class="text-sm font-bold text-[#ffd66b]">${item.card.name}</h4>
+          <span class="text-[10px] text-[#cdb8e3] block">${item.card.orientationLabel || item.card.orientation}</span>
+          <p class="text-xs text-[#cdb8e3] line-clamp-3 italic font-light">"${item.journalText}"</p>
         </div>
       </div>
     </div>

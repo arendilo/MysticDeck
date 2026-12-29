@@ -1,63 +1,43 @@
-/* MysticDeck - Custom Palette: #FFE099, #C8ADC0, #543A7E, #25291C */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-
-:root {
-  --font-sans: 'Poppins', sans-serif;
-  --bg-primary: #25291C;
-  --bg-secondary: #543A7E;
-  --bg-card: rgba(37, 41, 28, 0.90);
-  --accent-gold: #FFE099;
-  --accent-lavender: #C8ADC0;
-  --text-bright: #FFE099;
-  --text-muted: #C8ADC0;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-bright);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* Glassmorphism Card Containers (Non-transparent solid dark panels) */
-.glass-card {
-  background: rgba(37, 41, 28, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(200, 173, 192, 0.35);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-}
-
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.glass-card-hover:hover {
-  border-color: rgba(255, 224, 153, 0.6);
-  box-shadow: 0 12px 40px rgba(84, 58, 126, 0.5);
-  transform: translateY(-2px);
-}
-
-/* Gold Gradient Text */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #FFE099 0%, #C8ADC0 60%, #FFE099 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* 3D Tarot Card Container & Sizing */
+:root{--ink:#1d1628;--plum:#3a2358;--butter:#ffd66b;--lilac:#cdb8e3;--pink:#ee9fb5;--paper:#f6ead8}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden}
+h1,h2,h3,h4,.brand,.wordmark{font-family:Poppins,sans-serif;font-weight:700!important;letter-spacing:-.02em}
+.brand{font-size:1.5rem;color:var(--paper)}
+.hero{display:grid;gap:2.5rem;align-items:center;padding:2rem 0}
+@media(min-width:768px){.hero{grid-template-columns:1.1fr 1fr}}
+.hero h1{font-size:clamp(2.3rem,5.5vw,3.6rem);line-height:1.12}
+.hero p{margin:1.25rem 0 1.75rem;max-width:30rem;color:var(--lilac);line-height:1.7}
+.btn-main{display:inline-flex;background:var(--butter);color:var(--ink);font-weight:700;border:2px solid var(--ink);border-radius:6px;padding:.85rem 1.5rem;box-shadow:4px 4px 0 var(--pink)}
+.btn-main:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--pink)}
+.fan{position:relative;height:340px}
+.fan img{position:absolute;left:50%;top:20px;width:165px;margin-left:-82px;border:6px solid var(--paper);border-radius:10px;box-shadow:0 14px 30px #0008;transform-origin:50% 120%}
+.fan img:nth-of-type(1){transform:rotate(-17deg)}.fan img:nth-of-type(3){transform:rotate(15deg)}
+.note{background:var(--lilac);color:var(--ink);padding:2rem;border-radius:4px;transform:rotate(-.6deg);box-shadow:8px 8px 0 var(--plum)}
+.note :is(h3,p,strong){color:var(--ink)!important}
+.table{background:var(--plum);border-radius:8px;padding:2rem 1.5rem;outline:1px solid #cdb8e366;outline-offset:-10px}
+.journal{border-top:2px dashed #cdb8e366;padding-top:2rem}
+.readings{background:var(--plum);padding:3rem 1.5rem 2.5rem;position:relative;margin-top:4rem!important}
+.readings::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:radial-gradient(circle at 16px 12px,var(--plum) 16px,#0000 17px) 0 0/32px 12px repeat-x}
+.pricelist-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem .75rem;border-bottom:1px dashed #cdb8e366;cursor:pointer}
+.pricelist-card>div:last-of-type{border:0;padding:0;white-space:nowrap}
+.pricelist-card.is-selected{background:var(--paper);border-radius:6px}
+.pricelist-card.is-selected :is(span,h4,p){color:var(--ink)!important}
+.tag{order:3;font-size:.75rem;font-style:normal;background:var(--pink);color:var(--ink);padding:.15rem .6rem;border-radius:99px;transform:rotate(4deg)}
+.wordmark{font-size:clamp(2.6rem,12vw,7rem);line-height:1.1;color:var(--paper)}
+:is(button,a,input,textarea):focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 3D Tarot Card Container & Animations */
 .card-scene {
   perspective: 1000px;
   width: 240px;
-  height: 410px;
+  height: 400px;
   margin: 0 auto;
-  max-width: 100%;
 }
 
 @media (min-width: 640px) {
   .card-scene {
     width: 270px;
-    height: 460px;
+    height: 450px;
   }
 }
 
@@ -78,15 +58,15 @@ body {
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 224, 153, 0.3);
+  box-shadow: 0 15px 35px rgba(10, 12, 8, 0.7), 0 0 20px rgba(255, 214, 107, 0.25);
 }
 
-/* Card Back Design */
+/* Card Back Design (Pattern) */
 .tarot-card-back {
-  background: linear-gradient(145deg, #543A7E, #25291C);
-  border: 2px solid var(--accent-gold);
+  background: linear-gradient(145deg, #3a2358, #1d1628);
+  border: 2px solid var(--butter);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -97,18 +77,18 @@ body {
   width: 88%;
   height: 92%;
   border: 1px dashed rgba(200, 173, 192, 0.4);
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: radial-gradient(circle, rgba(255, 224, 153, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255, 214, 107, 0.2) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
-/* Card Front Design (With clean frame container for image) */
+/* Card Front Design */
 .tarot-card-front {
-  background: #1c1f15;
-  border: 2px solid var(--accent-gold);
+  background: #1d1628;
+  border: 2px solid var(--butter);
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
@@ -118,12 +98,11 @@ body {
   box-sizing: border-box;
 }
 
-/* Card Image Fit */
 .tarot-card-front img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
   display: block;
 }
 
@@ -132,57 +111,89 @@ body {
   transform: rotate(180deg);
 }
 
-/* Shimmer Button Effect */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.shimmer-btn {
-  background: linear-gradient(90deg, #FFE099 0%, #C8ADC0 50%, #FFE099 100%);
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite;
-  color: #25291C;
-  font-weight: 700;
-}
-
-.shimmer-btn:hover {
-  box-shadow: 0 0 25px rgba(255, 224, 153, 0.7);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(37, 41, 28, 0.9);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(200, 173, 192, 0.4);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 224, 153, 0.7);
-}
-
 /* Mood selector active glow */
 .mood-option {
   transition: all 0.2s ease;
 }
 .mood-option.selected {
-  background-color: rgba(255, 224, 153, 0.2);
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 15px rgba(255, 224, 153, 0.35);
-  transform: scale(1.05);
+  background-color: rgba(255, 214, 107, 0.2);
+  border-color: var(--butter);
+  box-shadow: 3px 3px 0 var(--butter);
+  transform: rotate(-2deg);
 }
 
-/* Pulse Animation for CTA */
-@keyframes pulse-subtle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.92; transform: scale(1.02); }
+
+.band{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:.8rem 0;white-space:nowrap}
+.band>div{display:flex;width:max-content;animation:run 30s linear infinite}
+.band p{display:flex;align-items:center;gap:2.5rem;padding-right:2.5rem}
+.band i{font-style:normal}
+.band-text{border-block:1px solid #cdb8e355;color:var(--lilac)}
+.band-text i{color:var(--pink)}
+.band-icons{background:var(--lilac);color:var(--ink);font-size:1.3rem}
+.band-icons>div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+.cat{width:110px;overflow:visible}
+.eyes{animation:blink 5s infinite;transform-origin:60px 51px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cat-hero{position:absolute;bottom:-8px;left:50%;margin-left:25px;z-index:5}
+.perch{position:relative;padding-top:56px}
+.cat-perch{position:absolute;top:0;right:8%;width:80px;z-index:2}
+.cat-foot{display:block;margin:0 auto -6px}
+@media(prefers-reduced-motion:reduce){.band>div,.eyes{animation:none}}
+
+body,.table,.readings{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20fill%3D%22%23cdb8e3%22%20fill-opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M30%2018l3%209%209%203-9%203-3%209-3-9-9-3%209-3zM120%2096l2%206%206%202-6%202-2%206-2-6-6-2%206-2z%22/%3E%3Cpath%20d%3D%22M112%2024a14%2014%200%201%200%2014%2020%2011%2011%200%200%201-14-20zM40%20108a11%2011%200%201%200%2011%2016%209%209%200%200%201-11-16z%22/%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2266%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2276%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22142%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22146%22%20r%3D%221.5%22/%3E%3C/svg%3E");background-size:160px}
+.eyes{animation-duration:3.5s}
+.cat{cursor:pointer}
+.cat.jump{animation:jump .9s cubic-bezier(.3,.7,.4,1) both}
+@keyframes jump{0%{translate:0 -110px;scale:.92 1.08}55%{translate:0 0;scale:1.18 .8}72%{translate:0 -22px;scale:.96 1.05}88%{translate:0 0;scale:1.06 .94}100%{translate:0 0;scale:1}}
+.cat:hover{rotate:-6deg}
+@media(prefers-reduced-motion:reduce){.cat.jump{animation:none}}
+
+/* ===== Khusus HP, desktop tidak terpengaruh ===== */
+@media(max-width:640px){
+  header>div{padding:.6rem 1rem!important}
+  .brand{font-size:1.15rem}
+  #authBtnText{display:none}
+  #btnOpenHistory,#btnOpenAuth{min-width:44px;min-height:44px;justify-content:center}
+  #btnOpenAuth>i{margin:0}
+  main{padding:1rem!important}
+  main>*+*{margin-top:1.5rem!important}
+  .hero{text-align:center;gap:1rem;padding:.5rem 0}
+  .hero h1{font-size:2.1rem}
+  .hero p{margin:1rem auto 1.25rem;font-size:.95rem}
+  .hero .btn-main,#btnDrawCard,#btnPrivateReadingCTA,#btnSaveJournal{width:100%;justify-content:center}
+  .fan{height:240px}
+  .fan img{width:120px;margin-left:-60px}
+  .note{padding:1.25rem;transform:none;box-shadow:5px 5px 0 var(--plum)}
+  .table{padding:1.5rem 1rem}
+  .readings{padding:2rem 1rem 1.5rem;margin-top:1rem!important}
+  .journal>div:last-child{flex-direction:column;gap:.75rem}
+  .band{padding:.5rem 0;font-size:.85rem}
+  input,textarea{font-size:16px!important}
+  .cat{display:none}
+  .perch{padding-top:0}
+  .site-foot{padding-bottom:96px!important}
 }
 
-.pulse-cta {
-  animation: pulse-subtle 2.5s infinite ease-in-out;
+/* kucing terbang: hanya muncul di HP */
+#flyCat{display:none}
+@media(max-width:640px){
+  #flyCat{display:block;position:fixed;right:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;width:80px;padding:0;background:none;border:0;transform:translateY(0);transition:transform .7s cubic-bezier(.34,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+  #flyCat.flying{transform:translateY(-60px);transition-duration:.45s}
+  #flyCat svg{display:block;width:100%}
+  #flyCat .eyes{transform-origin:57px 55px}
+  .pose{transform-origin:80px 80px;transition:transform .3s}
+  .legs rect{transform-box:fill-box;transform-origin:top;transition:transform .3s}
+  .rotor{opacity:0;transition:opacity .2s}
+  .tail{transform-origin:112px 82px;animation:wag 2.4s ease-in-out infinite}
+  .shadow{transition:opacity .2s}
+  .flying .pose{transform:rotate(-14deg)}
+  .flying .legs rect{transform:rotate(28deg)}
+  .flying .rotor{opacity:1}
+  .flying .tail{animation:none}
+  .flying .shadow{opacity:0}
+  .blade{transform-box:fill-box;transform-origin:center;animation:spin .12s linear infinite alternate}
 }
+@keyframes spin{to{transform:scaleX(.15)}}
+@keyframes wag{50%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.tail,.blade{animation:none}}
