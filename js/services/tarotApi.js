@@ -111,10 +111,65 @@ function getTarotCardImagePath(cardName) {
   return `assets/cards/${filename}`;
 }
 
-async function fetchDailyTarotCard() {
+function getLocalizedCardContent(nameShort, cardName, isReversed, lang = "en", fallbackSummary = "") {
+  const meaningsDb = (typeof window !== "undefined" && window.ArcanaTarotMeanings) ? window.ArcanaTarotMeanings : null;
+  const meaningsIdDb = (typeof window !== "undefined" && window.ArcanaTarotMeaningsID) ? window.ArcanaTarotMeaningsID : null;
+
+  const matched = meaningsDb ? meaningsDb.findCardMeaning(nameShort, cardName) : null;
+  const canonicalShort = matched ? matched.name_short : (nameShort ? String(nameShort).toLowerCase() : "");
+  const displayName = matched ? matched.name : cardName;
+  const orientationKey = isReversed ? "reversed" : "upright";
+
+  let details = null;
+  if (lang === "id" && meaningsIdDb && canonicalShort && meaningsIdDb[canonicalShort]) {
+    details = meaningsIdDb[canonicalShort][orientationKey];
+  } else if (matched) {
+    details = matched[orientationKey];
+  }
+
+  const isIndonesian = lang === "id";
+  const orientationLabel = isReversed
+    ? (isIndonesian ? "Terbalik" : "Reversed")
+    : (isIndonesian ? "Tegak" : "Upright");
+
+  if (details) {
+    return {
+      name_short: canonicalShort || nameShort || "unknown",
+      name: displayName,
+      orientationLabel,
+      summary: details.summary,
+      reflection: {
+        career: details.career,
+        relationship: details.relationship,
+        wellbeing: details.wellbeing
+      }
+    };
+  }
+
+  return {
+    name_short: canonicalShort || nameShort || "unknown",
+    name: displayName,
+    orientationLabel,
+    summary: fallbackSummary || (isReversed
+      ? (isIndonesian ? "Refleksi untuk meninjau hal yang membutuhkan perhatian dan ketenangan." : "A reflection to review areas needing mindfulness and care.")
+      : (isIndonesian ? "Energi positif dan peluang yang bisa kamu sambut hari ini." : "Positive energy and opportunities available to embrace today.")),
+    reflection: {
+      career: isReversed
+        ? (isIndonesian ? `${displayName} terbalik mengajakmu melambat dan memeriksa rencana dengan cermat.` : `${displayName} reversed invites you to slow down and review your plans carefully before acting.`)
+        : (isIndonesian ? `${displayName} tegak mendorong fokus tenang dan langkah terarah menuju tujuanmu.` : `${displayName} upright encourages steady focus and thoughtful action toward your goals.`),
+      relationship: isReversed
+        ? (isIndonesian ? "Dengarkan dengan saksama dan perjelas harapan sebelum menarik kesimpulan." : "Listen closely and clarify unspoken expectations before drawing conclusions.")
+        : (isIndonesian ? "Komunikasi jujur dan terbuka memperkuat empati serta saling pengertian hari ini." : "Open, honest communication strengthens empathy and understanding today."),
+      wellbeing: isReversed
+        ? (isIndonesian ? "Biarkan perasaanmu muncul perlahan tanpa menghakimi diri terlalu keras." : "Allow your emotions to surface gently without harsh self-judgment.")
+        : (isIndonesian ? "Tetap hadir di saat ini dan hargai kemajuan kecil yang sudah kamu capai." : "Stay present and appreciate the small progress you have already made.")
+    }
+  };
+}
+
+async function fetchDailyTarotCard(lang = "en") {
   const isReversed = Math.random() < 0.5;
   const orientation = isReversed ? "reversed" : "upright";
-  const orientationLabel = isReversed ? "Reversed" : "Upright";
   const meaningsDb = (typeof window !== "undefined" && window.ArcanaTarotMeanings) ? window.ArcanaTarotMeanings : null;
 
   try {
@@ -133,47 +188,25 @@ async function fetchDailyTarotCard() {
     }
 
     const cardData = data.cards[0];
-    const matched = meaningsDb ? meaningsDb.findCardMeaning(cardData.name_short, cardData.name) : null;
-    const displayName = matched ? matched.name : cardData.name;
-    const details = matched ? (isReversed ? matched.reversed : matched.upright) : null;
+    const apiFallbackSummary = isReversed ? (cardData.meaning_rev || "") : (cardData.meaning_up || "");
+    const localized = getLocalizedCardContent(cardData.name_short, cardData.name, isReversed, lang, apiFallbackSummary);
 
-    const cardMeaning = details
-      ? details.summary
-      : (isReversed
-        ? (cardData.meaning_rev || "A reflection to review areas needing mindfulness and care.")
-        : (cardData.meaning_up || "Positive energy and opportunities available to embrace today."));
-
-    const imagePath = getTarotCardImagePath(displayName);
-    const cardImageSVG = generateTarotCardSVG(displayName, isReversed);
+    const imagePath = getTarotCardImagePath(localized.name);
+    const cardImageSVG = generateTarotCardSVG(localized.name, isReversed);
 
     return {
       success: true,
       card: {
-        name_short: cardData.name_short || (matched ? matched.name_short : "unknown"),
-        name: displayName,
+        name_short: localized.name_short,
+        name: localized.name,
         orientation: orientation,
-        orientationLabel: orientationLabel,
+        orientationLabel: localized.orientationLabel,
         isReversed: isReversed,
         image: imagePath,
         svgFallback: cardImageSVG,
-        summary: cardMeaning,
-        reflection: details
-          ? {
-              career: details.career,
-              relationship: details.relationship,
-              wellbeing: details.wellbeing
-            }
-          : {
-              career: isReversed
-                ? `${displayName} reversed invites you to slow down and review your plans carefully before acting.`
-                : `${displayName} upright encourages steady focus and thoughtful action toward your goals.`,
-              relationship: isReversed
-                ? `Listen closely and clarify unspoken expectations before drawing conclusions.`
-                : `Open, honest communication strengthens empathy and understanding today.`,
-              wellbeing: isReversed
-                ? `Allow your emotions to surface gently without harsh self-judgment.`
-                : `Stay present and appreciate the small progress you have already made.`
-            }
+        fallbackSummary: apiFallbackSummary,
+        summary: localized.summary,
+        reflection: localized.reflection
       },
       source: "TarotAPI.dev"
     };
@@ -185,26 +218,23 @@ async function fetchDailyTarotCard() {
       : LOCAL_TAROT_DECK;
     const randomIndex = Math.floor(Math.random() * fallbackDeck.length);
     const localCard = fallbackDeck[randomIndex];
-    const details = isReversed ? localCard.reversed : localCard.upright;
-    const imagePath = getTarotCardImagePath(localCard.name);
-    const cardImageSVG = generateTarotCardSVG(localCard.name, isReversed);
+    const localized = getLocalizedCardContent(localCard.name_short, localCard.name, isReversed, lang);
+    const imagePath = getTarotCardImagePath(localized.name);
+    const cardImageSVG = generateTarotCardSVG(localized.name, isReversed);
 
     return {
       success: true,
       card: {
-        name_short: localCard.name_short,
-        name: localCard.name,
+        name_short: localized.name_short,
+        name: localized.name,
         orientation: orientation,
-        orientationLabel: orientationLabel,
+        orientationLabel: localized.orientationLabel,
         isReversed: isReversed,
         image: imagePath,
         svgFallback: cardImageSVG,
-        summary: details.summary,
-        reflection: {
-          career: details.career,
-          relationship: details.relationship,
-          wellbeing: details.wellbeing
-        }
+        fallbackSummary: "",
+        summary: localized.summary,
+        reflection: localized.reflection
       },
       source: "Local Deck"
     };
@@ -213,6 +243,7 @@ async function fetchDailyTarotCard() {
 
 window.ArcanaTarotApi = {
   fetchDailyTarotCard,
+  getLocalizedCardContent,
   generateTarotCardSVG,
   getTarotCardImagePath
 };

@@ -46,20 +46,10 @@
       
       <a href="#" class="brand">✦ MysticDeck</a>
 
-      <!-- Navigation & Action Buttons -->
-      <div class="flex items-center space-x-3 sm:space-x-4">
-        <button id="btnOpenHistory" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#3a2358]/60 hover:bg-[#3a2358] border border-[#cdb8e3]/30 text-[#ffd66b] transition-all flex items-center space-x-2 cursor-pointer">
-          <i class="fa-solid fa-book-bookmark text-[#ffd66b]"></i>
-          <span class="hidden sm:inline">Journal History</span>
-        </button>
-
-        <!-- Auth Profile / Login Button -->
-        <div id="authContainer">
-          <button id="btnOpenAuth" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#ffd66b] text-[#1d1628] hover:opacity-90 transition-all shadow-md flex items-center space-x-2 cursor-pointer">
-            <i class="fa-solid fa-user-astronaut"></i>
-            <span id="authBtnText">Login / Sign In</span>
-          </button>
-        </div>
+      <!-- Language Switcher (EN / ID) -->
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
       </div>
     </div>
   </header>
@@ -69,9 +59,9 @@
 
     <section class="hero">
       <div>
-        <h1>Listen to Your Inner Wisdom Today</h1>
-        <p>Draw your daily Tarot card as an emotional mirror. Explore fresh perspectives on career, relationship dynamics, and record your mindful self-reflection safely.</p>
-        <a href="#cardSection" class="btn-main">Draw today’s card</a>
+        <h1 data-i18n="heroTitle">Listen to Your Inner Wisdom Today</h1>
+        <p data-i18n="heroDesc">Draw your daily Tarot card as an emotional mirror. Explore fresh perspectives on career, relationships, and mental wellbeing with calm intuition.</p>
+        <a href="#cardSection" class="btn-main" data-i18n="heroCta">Draw today’s card</a>
       </div>
       <div class="fan">
         <svg class="cat cat-hero" viewBox="0 0 120 90" aria-hidden="true"><path d="M22 82C14 55 20 36 24 8L46 27Q60 22 74 27L96 8C100 36 106 55 98 82Z" fill="#0f0a17" stroke="#cdb8e3" stroke-width="2"/><g class="eyes" fill="#ffd66b"><ellipse cx="43" cy="51" rx="9" ry="11"/><ellipse cx="77" cy="51" rx="9" ry="11"/><path d="M43 43v16M77 43v16" stroke="#0f0a17" stroke-width="4" stroke-linecap="round"/></g><path d="M55 64h10l-5 6z" fill="#ee9fb5"/><path d="M30 66l-24-4M30 72l-23 5M90 66l24-4M90 72l23 5" stroke="#cdb8e3" stroke-width="1.5"/><g fill="#0f0a17" stroke="#cdb8e3" stroke-width="2"><ellipse cx="36" cy="82" rx="12" ry="7"/><ellipse cx="84" cy="82" rx="12" ry="7"/></g></svg>
@@ -81,7 +71,7 @@
       </div>
     </section>
 
-    <div class="band band-text" aria-hidden="true"><div><p><span>Take a breath</span><i>✦</i><span>Pick one card</span><i>✦</i><span>Write it down</span><i>✦</i><span>Take a breath</span><i>✦</i><span>Pick one card</span><i>✦</i><span>Write it down</span><i>✦</i><span>Take a breath</span><i>✦</i><span>Pick one card</span><i>✦</i><span>Write it down</span><i>✦</i></p><p><span>Take a breath</span><i>✦</i><span>Pick one card</span><i>✦</i><span>Write it down</span><i>✦</i><span>Take a breath</span><i>✦</i><span>Pick one card</span><i>✦</i><span>Write it down</span><i>✦</i><span>Take a breath</span><i>✦</i><span>Pick one card</span><i>✦</i><span>Write it down</span><i>✦</i></p></div></div>
+    <div class="band band-text" aria-hidden="true"><div><p><span data-i18n="marquee1">Take a breath</span><i>✦</i><span data-i18n="marquee2">Pick one card</span><i>✦</i><span data-i18n="marquee3">Trust your intuition</span><i>✦</i><span data-i18n="marquee1">Take a breath</span><i>✦</i><span data-i18n="marquee2">Pick one card</span><i>✦</i><span data-i18n="marquee3">Trust your intuition</span><i>✦</i><span data-i18n="marquee1">Take a breath</span><i>✦</i><span data-i18n="marquee2">Pick one card</span><i>✦</i><span data-i18n="marquee3">Trust your intuition</span><i>✦</i></p><p><span data-i18n="marquee1">Take a breath</span><i>✦</i><span data-i18n="marquee2">Pick one card</span><i>✦</i><span data-i18n="marquee3">Trust your intuition</span><i>✦</i><span data-i18n="marquee1">Take a breath</span><i>✦</i><span data-i18n="marquee2">Pick one card</span><i>✦</i><span data-i18n="marquee3">Trust your intuition</span><i>✦</i><span data-i18n="marquee1">Take a breath</span><i>✦</i><span data-i18n="marquee2">Pick one card</span><i>✦</i><span data-i18n="marquee3">Trust your intuition</span><i>✦</i></p></div></div>
 
     <!-- GUIDE & INTRODUCTION SECTION (PLEASE READ & WHO AM I?) -->
     <section class="note">
@@ -90,28 +80,28 @@
         <!-- Left Column: Please read -->
         <div class="space-y-3">
           <div class="border-b border-[#cdb8e3]/30 pb-2 inline-block">
-            <h3 class="text-lg font-bold text-[#ffd66b]">Please read</h3>
+            <h3 class="text-lg font-bold text-[#ffd66b]" data-i18n="pleaseReadTitle">Please read</h3>
           </div>
-          <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light">
-            Before drawing the cards, you need to focus and think about a very precise question or your current situation. Then choose your card from the deck below and consult the free tarot interpretation.
+          <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light" data-i18n="pleaseReadP1">
+            Before drawing the cards, you need to focus and think about a very precise question or your current situation. Then draw your card from the deck below and read the free tarot interpretation.
           </p>
-          <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light">
-            Our free tarot reading will give you a unique insight into your future and allow you to face it with more serenity and peace of mind.
+          <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light" data-i18n="pleaseReadP2">
+            Our free tarot reading will give you a unique insight into your situation and allow you to face it with more serenity and peace of mind.
           </p>
         </div>
 
         <!-- Right Column: Who am I? -->
         <div class="space-y-3">
           <div class="border-b border-[#cdb8e3]/30 pb-2 inline-block">
-            <h3 class="text-lg font-bold text-[#ffd66b]">Who am I?</h3>
+            <h3 class="text-lg font-bold text-[#ffd66b]" data-i18n="whoAmITitle">Who am I?</h3>
           </div>
           
           <div class="flex items-start space-x-4">
             <div class="space-y-2">
-              <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light">
-                My name is <strong class="text-[#ffd66b] font-semibold">Earen</strong>, and I am your Tarot Reader & Creator of <strong class="text-[#ffd66b]">MysticDeck</strong>. I'm here to interpret your tarot readings and help you gain greater clarity and peace of mind about your situation.
+              <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light" data-i18n-html="whoAmIP1">
+                My name is <strong class="text-[#ffd66b] font-semibold">Earen</strong>, and I am your Tarot Reader &amp; Creator of <strong class="text-[#ffd66b]">MysticDeck</strong>. I'm here to interpret your tarot readings and help you gain greater clarity and peace of mind about your situation.
               </p>
-              <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light">
+              <p class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed font-light" data-i18n="whoAmIP2">
                 Inspired by ancient intuitive wisdom and modern mindfulness, my role is to give you the keys you need to approach your future with confidence and serenity.
               </p>
             </div>
@@ -129,7 +119,7 @@
           <i class="fa-solid fa-hand-sparkles"></i>
           <span>Draw 1 Free Card Today</span>
         </button>
-        <p id="pullStatusText" class="text-xs text-[#cdb8e3]/80">Each user is encouraged to draw 1 card daily for mindful reflection.</p>
+        <p id="pullStatusText" class="text-xs text-[#cdb8e3]/80" data-i18n="pullStatus">Focus on your question and draw 1 card daily for mindful reflection.</p>
       </div>
 
       <!-- 3D CARD DISPLAY CONTAINER -->
@@ -174,7 +164,7 @@
           <div class="p-4 rounded-2xl bg-[#1d1628]/70 border border-[#cdb8e3]/30 space-y-2">
             <div class="flex items-center space-x-2 text-[#ffd66b] font-semibold text-xs tracking-wider">
               <i class="fa-solid fa-briefcase text-[#ffd66b]"></i>
-              <span>Career & Study</span>
+              <span data-i18n="careerLabel">Career &amp; Study</span>
             </div>
             <p id="reflectCareer" class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed">
               <!-- Content -->
@@ -185,7 +175,7 @@
           <div class="p-4 rounded-2xl bg-[#1d1628]/70 border border-[#cdb8e3]/30 space-y-2">
             <div class="flex items-center space-x-2 text-[#ffd66b] font-semibold text-xs tracking-wider">
               <i class="fa-solid fa-heart text-[#ffd66b]"></i>
-              <span>Relationships</span>
+              <span data-i18n="relationshipLabel">Relationships</span>
             </div>
             <p id="reflectRelationship" class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed">
               <!-- Content -->
@@ -196,7 +186,7 @@
           <div class="p-4 rounded-2xl bg-[#1d1628]/70 border border-[#cdb8e3]/30 space-y-2">
             <div class="flex items-center space-x-2 text-[#ffd66b] font-semibold text-xs tracking-wider">
               <i class="fa-solid fa-leaf text-[#ffd66b]"></i>
-              <span>Mental Wellbeing</span>
+              <span data-i18n="wellbeingLabel">Mental Wellbeing</span>
             </div>
             <p id="reflectWellbeing" class="text-xs sm:text-sm text-[#cdb8e3] leading-relaxed">
               <!-- Content -->
@@ -205,59 +195,6 @@
 
         </div>
 
-      </div>
-    </section>
-
-    <!-- DAILY JOURNAL & MOOD TRACKER SECTION -->
-    <section id="journalFormSection" class="journal space-y-6 hidden">
-      <div class="flex items-center space-x-3 border-b border-[#cdb8e3]/20 pb-4">
-        <div class="w-9 h-9 rounded-xl bg-[#ffd66b]/20 text-[#ffd66b] flex items-center justify-center">
-          <i class="fa-solid fa-pen-nib"></i>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold text-[#ffd66b]">Daily Reflection & Mood Tracker</h3>
-          <p class="text-xs text-[#cdb8e3]/80">Express how you feel after contemplating today's Tarot guidance.</p>
-        </div>
-      </div>
-
-      <!-- Mood Selector -->
-      <div class="space-y-3">
-        <label class="block text-xs font-semibold tracking-wider text-[#cdb8e3]">How Are You Feeling Right Now?</label>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5" id="moodGrid">
-          <button type="button" data-mood="Peaceful" data-emoji="🌟" class="mood-option p-3 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-center hover:border-[#ffd66b] transition-all cursor-pointer">
-            <span class="text-[11px] font-medium text-[#ffd66b] block">Peaceful</span>
-          </button>
-          <button type="button" data-mood="Reflective" data-emoji="🌿" class="mood-option p-3 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-center hover:border-[#ffd66b] transition-all cursor-pointer">
-            <span class="text-[11px] font-medium text-[#ffd66b] block">Reflective</span>
-          </button>
-          <button type="button" data-mood="Anxious" data-emoji="💧" class="mood-option p-3 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-center hover:border-[#ffd66b] transition-all cursor-pointer">
-            <span class="text-[11px] font-medium text-[#ffd66b] block">Anxious</span>
-          </button>
-          <button type="button" data-mood="Energetic" data-emoji="🔥" class="mood-option p-3 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-center hover:border-[#ffd66b] transition-all cursor-pointer">
-            <span class="text-[11px] font-medium text-[#ffd66b] block">Energetic</span>
-          </button>
-          <button type="button" data-mood="Tired" data-emoji="☁️" class="mood-option p-3 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-center hover:border-[#ffd66b] transition-all cursor-pointer">
-            <span class="text-[11px] font-medium text-[#ffd66b] block">Tired</span>
-          </button>
-          <button type="button" data-mood="Melancholic" data-emoji="🌙" class="mood-option p-3 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-center hover:border-[#ffd66b] transition-all cursor-pointer">
-            <span class="text-[11px] font-medium text-[#ffd66b] block">Melancholic</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Journal Textarea -->
-      <div class="space-y-2">
-        <label for="journalInput" class="block text-xs font-semibold tracking-wider text-[#cdb8e3]">Self-Reflection Notes</label>
-        <textarea id="journalInput" rows="4" placeholder="Write down your thoughts, emotions, or small positive steps you want to take today..." class="w-full rounded-2xl bg-[#1d1628]/90 border border-[#cdb8e3]/40 p-4 text-sm text-[#ffd66b] placeholder-[#cdb8e3]/60 focus:outline-none focus:border-[#ffd66b] focus:ring-1 focus:ring-[#ffd66b] transition-all resize-y"></textarea>
-      </div>
-
-      <!-- Save Journal Action -->
-      <div class="flex items-center justify-between pt-2">
-        <span id="journalSaveStatus" class="text-xs text-[#cdb8e3]"></span>
-        <button id="btnSaveJournal" type="button" class="px-6 py-3 rounded-xl bg-[#ffd66b] text-[#1d1628] font-bold text-sm hover:opacity-90 transition-all shadow-lg flex items-center space-x-2 cursor-pointer">
-          <i class="fa-solid fa-floppy-disk"></i>
-          <span>Save Daily Reflection</span>
-        </button>
       </div>
     </section>
 
@@ -270,8 +207,8 @@
       
       <!-- Section Title -->
       <div class="text-center space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-bold text-[#ffd66b]">Private Tarot Reading With Earen</h2>
-        <p class="text-xs sm:text-sm text-[#cdb8e3] max-w-xl mx-auto font-light">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#ffd66b]" data-i18n="privateTitle">Private Tarot Reading With Earen</h2>
+        <p class="text-xs sm:text-sm text-[#cdb8e3] max-w-xl mx-auto font-light" data-i18n="privateDesc">
           Choose a tailored reading package to gain comprehensive clarity on career, relationships, and personal growth with Earen the Tarot Reader.
         </p>
       </div>
@@ -283,10 +220,10 @@
         <div data-pkg="1-2 Cards (Rp 8.000)" class="pricelist-card">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#ffd66b] tracking-wider">Basic Reading</span>
+              <span class="text-xs font-bold text-[#ffd66b] tracking-wider" data-i18n="pkg1Tier">Basic Reading</span>
             </div>
-            <h4 class="text-base font-bold text-[#ffd66b]">1 - 2 Cards (1 question)</h4>
-            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed">Full detailed explanation for a single focused question.</p>
+            <h4 class="text-base font-bold text-[#ffd66b]" data-i18n="pkg1Title">1 - 2 Cards (1 question)</h4>
+            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed" data-i18n="pkg1Desc">Full detailed explanation for a single focused question.</p>
           </div>
           <div class="pt-3 border-t border-[#cdb8e3]/20 flex items-center justify-between">
             <span class="text-base font-extrabold text-[#ffd66b]">Rp 8.000</span>
@@ -295,13 +232,13 @@
 
         <!-- Package 2: 3 Cards (Popular) -->
         <div data-pkg="3 Cards (Rp 10.000)" class="pricelist-card is-selected">
-          <em class="tag">Popular</em>
+          <em class="tag" data-i18n="popularTag">Popular</em>
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#ffd66b] tracking-wider">Standard Reading</span>
+              <span class="text-xs font-bold text-[#ffd66b] tracking-wider" data-i18n="pkg2Tier">Standard Reading</span>
             </div>
-            <h4 class="text-base font-bold text-[#ffd66b]">3 Cards (1 question)</h4>
-            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed">Full detailed explanation along with personalized advice & guidance.</p>
+            <h4 class="text-base font-bold text-[#ffd66b]" data-i18n="pkg2Title">3 Cards (1 question)</h4>
+            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed" data-i18n="pkg2Desc">Full detailed explanation along with personalized advice &amp; guidance.</p>
           </div>
           <div class="pt-3 border-t border-[#cdb8e3]/20 flex items-center justify-between">
             <span class="text-base font-extrabold text-[#ffd66b]">Rp 10.000</span>
@@ -312,10 +249,10 @@
         <div data-pkg="6 Cards (Rp 18.000)" class="pricelist-card">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#ffd66b] tracking-wider">Deep Reading</span>
+              <span class="text-xs font-bold text-[#ffd66b] tracking-wider" data-i18n="pkg3Tier">Deep Reading</span>
             </div>
-            <h4 class="text-base font-bold text-[#ffd66b]">6 Cards (1 question)</h4>
-            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed">Comprehensive breakdown of past, present, future + advice & guidance.</p>
+            <h4 class="text-base font-bold text-[#ffd66b]" data-i18n="pkg3Title">6 Cards (1 question)</h4>
+            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed" data-i18n="pkg3Desc">Comprehensive breakdown of past, present, future + advice &amp; guidance.</p>
           </div>
           <div class="pt-3 border-t border-[#cdb8e3]/20 flex items-center justify-between">
             <span class="text-base font-extrabold text-[#ffd66b]">Rp 18.000</span>
@@ -326,10 +263,10 @@
         <div data-pkg="9 Cards (Rp 25.000)" class="pricelist-card">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#ffd66b] tracking-wider">Ultimate Spread</span>
+              <span class="text-xs font-bold text-[#ffd66b] tracking-wider" data-i18n="pkg4Tier">Ultimate Spread</span>
             </div>
-            <h4 class="text-base font-bold text-[#ffd66b]">9 Cards (1 question)</h4>
-            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed">Ultimate multi-aspect spread with complete breakdown, advice & action steps.</p>
+            <h4 class="text-base font-bold text-[#ffd66b]" data-i18n="pkg4Title">9 Cards (1 question)</h4>
+            <p class="text-xs text-[#cdb8e3] font-light leading-relaxed" data-i18n="pkg4Desc">Ultimate multi-aspect spread with complete breakdown, advice &amp; action steps.</p>
           </div>
           <div class="pt-3 border-t border-[#cdb8e3]/20 flex items-center justify-between">
             <span class="text-base font-extrabold text-[#ffd66b]">Rp 25.000</span>
@@ -341,39 +278,19 @@
       <!-- WHATSAPP UPSELL CTA BOX -->
       <div class="rounded-2xl bg-gradient-to-r from-[#3a2358] via-[#1d1628] to-[#3a2358] border border-[#ffd66b]/50 p-6 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
         <div class="space-y-1 text-center sm:text-left">
-          <h4 class="text-lg font-bold text-[#ffd66b]">Ready to be Read by Earen?</h4>
-          <p class="text-xs text-[#cdb8e3] font-light">Book your private session on WhatsApp (+62 812-8846-7698). Auto-generated customer code included.</p>
+          <h4 class="text-lg font-bold text-[#ffd66b]" data-i18n="ctaTitle">Ready to be Read by Earen?</h4>
+          <p class="text-xs text-[#cdb8e3] font-light" data-i18n="ctaDesc">Book your private session on WhatsApp (+62 812-8846-7698). Auto-generated customer code included.</p>
         </div>
 
         <button id="btnPrivateReadingCTA" type="button" class="shrink-0 px-7 py-4 rounded-2xl bg-[#ffd66b] text-[#1d1628] font-extrabold text-sm sm:text-base tracking-wider shadow-xl hover:opacity-95 transition-all flex items-center space-x-3 cursor-pointer">
           <i class="fa-brands fa-whatsapp text-xl"></i>
-          <span>Book Private Reading</span>
+          <span data-i18n="ctaBtn">Book Private Reading</span>
         </button>
       </div>
 
     </section>
 
   </main>
-
-  <!-- JOURNAL HISTORY DRAWER / MODAL -->
-  <div id="historyModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#3a2358] border border-[#cdb8e3]/40 rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in text-[#ffd66b]">
-      
-      <div class="p-5 border-b border-[#cdb8e3]/20 flex items-center justify-between bg-[#1d1628]/80">
-        <div class="flex items-center space-x-2">
-          <i class="fa-solid fa-clock-rotate-left text-[#ffd66b] text-lg"></i>
-          <h3 class="text-lg font-bold text-[#ffd66b]">Journal Reflection History</h3>
-        </div>
-        <button id="btnCloseHistory" type="button" class="w-8 h-8 rounded-full bg-[#1d1628] text-[#cdb8e3] hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div id="historyListContainer" class="p-6 overflow-y-auto space-y-4 flex-grow">
-        <!-- Injected by JS -->
-      </div>
-    </div>
-  </div>
 
   <!-- WHATSAPP REDIRECT MODAL -->
   <div id="waModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
@@ -383,75 +300,36 @@
       </div>
 
       <div class="space-y-2">
-        <h3 class="text-xl font-bold text-[#ffd66b]">Customer Code Issued!</h3>
-        <p class="text-xs text-[#cdb8e3]">Use this unique code to initiate your private session on WhatsApp (+62 812-8846-7698):</p>
+        <h3 class="text-xl font-bold text-[#ffd66b]" data-i18n="waTitle">Customer Code Issued!</h3>
+        <p class="text-xs text-[#cdb8e3]" data-i18n="waDesc">Use this unique code to initiate your private session on WhatsApp (+62 812-8846-7698):</p>
       </div>
 
       <div class="p-4 rounded-2xl bg-[#1d1628] border border-[#cdb8e3]/40 space-y-2">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] text-[#cdb8e3] tracking-widest block text-left">Your Unique Code</span>
+            <span class="text-[10px] text-[#cdb8e3] tracking-widest block text-left" data-i18n="waCodeLabel">Your Unique Code</span>
             <span id="displayCustomerCode" class="font-mono text-2xl font-extrabold text-[#ffd66b] tracking-wider">MYSTIC-XXXX</span>
           </div>
           <button id="btnCopyCode" type="button" class="px-3 py-1.5 rounded-lg bg-[#3a2358] hover:bg-[#3a2358]/80 text-xs text-[#ffd66b] transition-colors border border-[#cdb8e3]/30 cursor-pointer">
-            <i class="fa-regular fa-copy mr-1"></i> Copy Code
+            <i class="fa-regular fa-copy mr-1"></i> <span data-i18n="waCopy">Copy Code</span>
           </button>
         </div>
         <div class="text-left pt-2 border-t border-[#cdb8e3]/20">
-          <span class="text-[10px] text-[#cdb8e3] block">Selected Package</span>
+          <span class="text-[10px] text-[#cdb8e3] block" data-i18n="waPkgLabel">Selected Package</span>
           <span id="displaySelectedPackage" class="text-xs font-semibold text-[#ffd66b]">3 Cards (Rp 10.000)</span>
         </div>
       </div>
 
-      <p class="text-[11px] text-[#cdb8e3]/80 italic">An automated message with this code will open directly in WhatsApp.</p>
+      <p class="text-[11px] text-[#cdb8e3]/80 italic" data-i18n="waNote">An automated message with this code will open directly in WhatsApp.</p>
 
       <div class="flex space-x-3 pt-2">
-        <button id="btnCloseWAModal" type="button" class="w-1/2 py-3 rounded-xl bg-[#1d1628] text-[#cdb8e3] text-xs font-semibold hover:bg-[#1d1628]/80 transition-all border border-[#cdb8e3]/20 cursor-pointer">Cancel</button>
-        <button id="btnConfirmWA" type="button" class="w-1/2 py-3 rounded-xl bg-[#ffd66b] text-[#1d1628] font-bold text-xs transition-all shadow-lg cursor-pointer">Continue to WA</button>
+        <button id="btnCloseWAModal" type="button" class="w-1/2 py-3 rounded-xl bg-[#1d1628] text-[#cdb8e3] text-xs font-semibold hover:bg-[#1d1628]/80 transition-all border border-[#cdb8e3]/20 cursor-pointer" data-i18n="waCancel">Cancel</button>
+        <button id="btnConfirmWA" type="button" class="w-1/2 py-3 rounded-xl bg-[#ffd66b] text-[#1d1628] font-bold text-xs transition-all shadow-lg cursor-pointer" data-i18n="waContinue">Continue to WA</button>
       </div>
     </div>
   </div>
 
-  <!-- FIREBASE AUTH MODAL -->
-  <div id="authModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#3a2358] border border-[#cdb8e3]/40 rounded-3xl w-full max-w-sm p-6 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-[#cdb8e3]/20 pb-3">
-        <h3 class="text-lg font-bold text-[#ffd66b]" id="authModalTitle">Sign In to MysticDeck</h3>
-        <button id="btnCloseAuth" type="button" class="text-[#cdb8e3] hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <!-- Google Sign In Button -->
-      <button id="btnGoogleAuth" type="button" class="w-full py-3 rounded-xl bg-[#1d1628] hover:bg-[#1d1628]/80 border border-[#cdb8e3]/30 text-xs font-semibold text-[#ffd66b] transition-all flex items-center justify-center space-x-3 cursor-pointer">
-        <i class="fa-brands fa-google text-[#ffd66b] text-sm"></i>
-        <span>Sign in with Google</span>
-      </button>
-
-      <div class="flex items-center my-2">
-        <div class="flex-grow border-t border-[#cdb8e3]/20"></div>
-        <span class="px-3 text-[10px] text-[#cdb8e3]/70">or Email</span>
-        <div class="flex-grow border-t border-[#cdb8e3]/20"></div>
-      </div>
-
-      <form id="authForm" class="space-y-3">
-        <div>
-          <label class="block text-[11px] font-semibold text-[#cdb8e3] mb-1">Email</label>
-          <input type="email" id="authEmail" required placeholder="name@email.com" class="w-full rounded-xl bg-[#1d1628] border border-[#cdb8e3]/30 p-2.5 text-xs text-[#ffd66b] focus:border-[#ffd66b] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-[#cdb8e3] mb-1">Password</label>
-          <input type="password" id="authPassword" required placeholder="••••••••" class="w-full rounded-xl bg-[#1d1628] border border-[#cdb8e3]/30 p-2.5 text-xs text-[#ffd66b] focus:border-[#ffd66b] focus:outline-none">
-        </div>
-        
-        <button type="submit" id="btnSubmitAuth" class="w-full py-3 rounded-xl bg-[#ffd66b] text-[#1d1628] font-bold text-xs hover:opacity-90 transition-all shadow-md cursor-pointer">
-          Sign In / Register
-        </button>
-      </form>
-
-      <p id="authErrorMsg" class="text-xs text-rose-300 text-center hidden"></p>
-    </div>
-  </div>
-
-  <button type="button" id="flyCat" aria-label="Kucing MysticDeck">
+  <button type="button" id="flyCat" aria-label="MysticDeck Cat">
     <svg viewBox="0 0 160 130" overflow="visible">
       <ellipse class="shadow" cx="80" cy="124" rx="48" ry="5" fill="#0006"/>
       <g class="pose">
@@ -473,22 +351,17 @@
     <div class="max-w-6xl mx-auto px-4 text-center text-xs text-[#cdb8e3]/80 space-y-2">
       <svg class="cat cat-foot" viewBox="0 0 120 90" aria-hidden="true"><path d="M22 82C14 55 20 36 24 8L46 27Q60 22 74 27L96 8C100 36 106 55 98 82Z" fill="#0f0a17" stroke="#cdb8e3" stroke-width="2"/><g class="eyes" fill="#ffd66b"><ellipse cx="43" cy="51" rx="9" ry="11"/><ellipse cx="77" cy="51" rx="9" ry="11"/><path d="M43 43v16M77 43v16" stroke="#0f0a17" stroke-width="4" stroke-linecap="round"/></g><path d="M55 64h10l-5 6z" fill="#ee9fb5"/><path d="M30 66l-24-4M30 72l-23 5M90 66l24-4M90 72l23 5" stroke="#cdb8e3" stroke-width="1.5"/><g fill="#0f0a17" stroke="#cdb8e3" stroke-width="2"><ellipse cx="36" cy="82" rx="12" ry="7"/><ellipse cx="84" cy="82" rx="12" ry="7"/></g></svg>
       <div class="wordmark">MysticDeck</div>
-      <p>&copy; 2026 MysticDeck. Mindful Tarot Journaling & Intuitive Guidance.</p>
-      <p class="font-light text-[11px]">Self-reflection & personal journaling platform. Not a replacement for medical or psychological advice.</p>
+      <p data-i18n="footerCopy">&copy; 2026 MysticDeck. Mindful Tarot Reading &amp; Intuitive Guidance.</p>
+      <p class="font-light text-[11px]" data-i18n="footerDisclaimer">Self-reflection &amp; intuitive guidance platform. Not a replacement for medical or psychological advice.</p>
     </div>
   </footer>
 
-  <!-- Firebase Compat Libraries -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-
-  <!-- Application Service Scripts -->
-  <script src="js/config/firebase.js"></script>
+  <!-- Application Data & Service Scripts -->
+  <script src="js/data/i18n.js"></script>
   <script src="js/data/tarotMeanings.js"></script>
+  <script src="js/data/tarotMeaningsId.js"></script>
   <script src="js/services/tarotApi.js"></script>
   <script src="js/services/whatsappService.js"></script>
-  <script src="js/services/journalService.js"></script>
   <script src="js/app.js"></script>
   <script src="js/cats.js"></script>
   <script src="js/flycat.js"></script>

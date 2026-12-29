@@ -1,31 +1,33 @@
 // Main Application Orchestrator for MysticDeck
 // Universal Execution Script (Compatible with file:// double click & http://)
 
-let currentUser = null;
+const LANG_STORAGE_KEY = "mysticdeck_lang";
+
+let currentLang = "en";
 let currentDrawnCard = null;
-let selectedMood = { emoji: "🌿", label: "Reflective", value: 4 };
+let hasDrawnCard = false;
 let generatedCustomerCode = null;
 let selectedReadingPackage = "3 Cards (Rp 10.000)";
 
 // DOM ELEMENTS
-let btnDrawCard, pullStatusText, cardDisplayArea, tarotCardInner, cardImage, cardTitle, cardSummary, orientationBadge;
+let btnDrawCard, cardDisplayArea, tarotCardInner, cardImage, cardTitle, cardSummary, orientationBadge;
 let reflectCareer, reflectRelationship, reflectWellbeing;
-let journalFormSection, journalInput, btnSaveJournal, journalSaveStatus;
 let btnPrivateReadingCTA, waModal, displayCustomerCode, btnCopyCode, btnCloseWAModal, btnConfirmWA;
-let btnOpenHistory, historyModal, btnCloseHistory, historyListContainer;
-let btnOpenAuth, authBtnText, authModal, btnCloseAuth, btnGoogleAuth, authForm, authEmail, authPassword, authErrorMsg;
+let langButtons, flyCatBtn;
+
+function t(key) {
+  return window.MysticI18N ? window.MysticI18N.t(key, currentLang) : key;
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   initDOMReferences();
-  initAuthObserver();
+  initLanguage();
   initEventListeners();
-  setupMoodPicker();
   setupPackageSelectors();
 });
 
 function initDOMReferences() {
   btnDrawCard = document.getElementById("btnDrawCard");
-  pullStatusText = document.getElementById("pullStatusText");
   cardDisplayArea = document.getElementById("cardDisplayArea");
   tarotCardInner = document.getElementById("tarotCardInner");
   cardImage = document.getElementById("cardImage");
@@ -37,11 +39,6 @@ function initDOMReferences() {
   reflectRelationship = document.getElementById("reflectRelationship");
   reflectWellbeing = document.getElementById("reflectWellbeing");
 
-  journalFormSection = document.getElementById("journalFormSection");
-  journalInput = document.getElementById("journalInput");
-  btnSaveJournal = document.getElementById("btnSaveJournal");
-  journalSaveStatus = document.getElementById("journalSaveStatus");
-
   btnPrivateReadingCTA = document.getElementById("btnPrivateReadingCTA");
   waModal = document.getElementById("waModal");
   displayCustomerCode = document.getElementById("displayCustomerCode");
@@ -49,90 +46,145 @@ function initDOMReferences() {
   btnCloseWAModal = document.getElementById("btnCloseWAModal");
   btnConfirmWA = document.getElementById("btnConfirmWA");
 
-  btnOpenHistory = document.getElementById("btnOpenHistory");
-  historyModal = document.getElementById("historyModal");
-  btnCloseHistory = document.getElementById("btnCloseHistory");
-  historyListContainer = document.getElementById("historyListContainer");
-
-  btnOpenAuth = document.getElementById("btnOpenAuth");
-  authBtnText = document.getElementById("authBtnText");
-  authModal = document.getElementById("authModal");
-  btnCloseAuth = document.getElementById("btnCloseAuth");
-  btnGoogleAuth = document.getElementById("btnGoogleAuth");
-  authForm = document.getElementById("authForm");
-  authEmail = document.getElementById("authEmail");
-  authPassword = document.getElementById("authPassword");
-  authErrorMsg = document.getElementById("authErrorMsg");
+  langButtons = document.querySelectorAll(".lang-btn");
+  flyCatBtn = document.getElementById("flyCat");
 }
 
-function initAuthObserver() {
-  if (window.ArcanaFirebase && window.ArcanaFirebase.auth) {
-    window.ArcanaFirebase.auth.onAuthStateChanged((user) => {
-      if (user) {
-        currentUser = user;
-        if (authBtnText) authBtnText.textContent = user.displayName || user.email.split("@")[0];
-      } else {
-        currentUser = null;
-        if (authBtnText) authBtnText.textContent = "Login / Sign In";
-      }
+function initLanguage() {
+  let savedLang = "en";
+  try {
+    const stored = localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored === "id" || stored === "en") savedLang = stored;
+  } catch (e) {
+    // Ignore storage access errors in restricted environments
+  }
+  applyLanguage(savedLang, false);
+}
+
+function applyLanguage(lang, save = true) {
+  currentLang = lang === "id" ? "id" : "en";
+  if (save) {
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch (e) {
+      // Ignore storage write errors
+    }
+  }
+
+  document.documentElement.lang = currentLang;
+  document.title = t("pageTitle");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    el.innerHTML = t(key);
+  });
+
+  if (langButtons) {
+    langButtons.forEach((btn) => {
+      const isActive = btn.dataset.lang === currentLang;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
     });
+  }
+
+  if (flyCatBtn) {
+    flyCatBtn.setAttribute("aria-label", t("flyCatLabel"));
+  }
+
+  updateDrawButtonLabel();
+
+  if (currentDrawnCard) {
+    renderCardTextOnly(currentDrawnCard);
+  }
+}
+
+function updateDrawButtonLabel(isLoading = false) {
+  if (!btnDrawCard) return;
+  if (isLoading) {
+    btnDrawCard.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${t("btnDrawing")}</span>`;
+  } else if (hasDrawnCard) {
+    btnDrawCard.innerHTML = `<i class="fa-solid fa-rotate"></i> <span>${t("btnRedraw")}</span>`;
+  } else {
+    btnDrawCard.innerHTML = `<i class="fa-solid fa-hand-sparkles"></i> <span>${t("btnDraw")}</span>`;
   }
 }
 
 function initEventListeners() {
   if (btnDrawCard) btnDrawCard.addEventListener("click", handleDrawCard);
-  if (btnSaveJournal) btnSaveJournal.addEventListener("click", handleSaveJournal);
 
   if (btnPrivateReadingCTA) btnPrivateReadingCTA.addEventListener("click", openWhatsAppModal);
   if (btnCloseWAModal) btnCloseWAModal.addEventListener("click", () => waModal.classList.add("hidden"));
   if (btnConfirmWA) btnConfirmWA.addEventListener("click", executeWARedirect);
   if (btnCopyCode) btnCopyCode.addEventListener("click", copyCustomerCodeToClipboard);
 
-  if (btnOpenHistory) btnOpenHistory.addEventListener("click", openHistoryDrawer);
-  if (btnCloseHistory) btnCloseHistory.addEventListener("click", () => historyModal.classList.add("hidden"));
-
-  if (btnOpenAuth) {
-    btnOpenAuth.addEventListener("click", () => {
-      if (currentUser && window.ArcanaFirebase && window.ArcanaFirebase.auth) {
-        if (confirm(`Logout from account ${currentUser.email}?`)) {
-          window.ArcanaFirebase.auth.signOut();
+  if (langButtons) {
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.lang !== currentLang) {
+          applyLanguage(btn.dataset.lang, true);
         }
-      } else {
-        if (authModal) authModal.classList.remove("hidden");
-      }
+      });
     });
   }
-  if (btnCloseAuth) btnCloseAuth.addEventListener("click", () => authModal.classList.add("hidden"));
-
-  if (btnGoogleAuth) btnGoogleAuth.addEventListener("click", handleGoogleAuth);
-  if (authForm) authForm.addEventListener("submit", handleEmailAuth);
 }
 
 async function handleDrawCard() {
   if (!window.ArcanaTarotApi) return;
   btnDrawCard.disabled = true;
   btnDrawCard.classList.add("opacity-60", "cursor-not-allowed");
-  btnDrawCard.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Drawing Your Card...</span>`;
+  updateDrawButtonLabel(true);
 
   try {
-    const result = await window.ArcanaTarotApi.fetchDailyTarotCard();
+    const result = await window.ArcanaTarotApi.fetchDailyTarotCard(currentLang);
     if (result && result.card) {
       currentDrawnCard = result.card;
+      hasDrawnCard = true;
       renderDrawnCard(result.card);
     }
   } catch (err) {
-    alert("Error drawing card: " + err.message);
+    alert(t("drawError") + err.message);
   } finally {
     btnDrawCard.disabled = false;
     btnDrawCard.classList.remove("opacity-60", "cursor-not-allowed");
-    btnDrawCard.innerHTML = `<i class="fa-solid fa-rotate"></i> <span>Redraw Daily Card</span>`;
+    updateDrawButtonLabel(false);
   }
+}
+
+function renderCardTextOnly(card) {
+  let localized = card;
+  if (window.ArcanaTarotApi && window.ArcanaTarotApi.getLocalizedCardContent) {
+    localized = window.ArcanaTarotApi.getLocalizedCardContent(
+      card.name_short,
+      card.name,
+      card.isReversed,
+      currentLang,
+      card.fallbackSummary || ""
+    );
+  }
+
+  if (card.isReversed) {
+    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#3a2358] text-[#ffd66b] border border-[#cdb8e3]/40";
+    orientationBadge.innerHTML = `<i class="fa-solid fa-rotate-left mr-1.5"></i> ${localized.orientationLabel}`;
+  } else {
+    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#1d1628] text-[#ffd66b] border border-[#ffd66b]/40";
+    orientationBadge.innerHTML = `<i class="fa-solid fa-sun mr-1.5"></i> ${localized.orientationLabel}`;
+  }
+
+  cardTitle.textContent = localized.name;
+  cardSummary.textContent = `"${localized.summary}"`;
+
+  reflectCareer.textContent = localized.reflection.career;
+  reflectRelationship.textContent = localized.reflection.relationship;
+  reflectWellbeing.textContent = localized.reflection.wellbeing;
 }
 
 function renderDrawnCard(card) {
   cardDisplayArea.classList.remove("hidden");
-  journalFormSection.classList.remove("hidden");
-
   tarotCardInner.classList.remove("flipped");
 
   if (cardImage) {
@@ -152,98 +204,31 @@ function renderDrawnCard(card) {
     }
   }
 
-  if (card.isReversed) {
-    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#3a2358] text-[#ffd66b] border border-[#cdb8e3]/40";
-    orientationBadge.innerHTML = `<i class="fa-solid fa-rotate-left mr-1.5"></i> ${card.orientationLabel}`;
-  } else {
-    orientationBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#1d1628] text-[#ffd66b] border border-[#ffd66b]/40";
-    orientationBadge.innerHTML = `<i class="fa-solid fa-sun mr-1.5"></i> ${card.orientationLabel}`;
-  }
-
-  cardTitle.textContent = card.name;
-  cardSummary.textContent = `"${card.summary}"`;
-
-  reflectCareer.textContent = card.reflection.career;
-  reflectRelationship.textContent = card.reflection.relationship;
-  reflectWellbeing.textContent = card.reflection.wellbeing;
+  renderCardTextOnly(card);
 
   setTimeout(() => {
     tarotCardInner.classList.add("flipped");
   }, 300);
 
-  // Smooth scroll to cardDisplayArea
   cardDisplayArea.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function setupMoodPicker() {
-  const options = document.querySelectorAll(".mood-option");
-  options.forEach((btn, index) => {
-    if (index === 1) btn.classList.add("selected");
-
-    btn.addEventListener("click", () => {
-      options.forEach(o => o.classList.remove("selected"));
-      btn.classList.add("selected");
-      selectedMood = {
-        emoji: btn.dataset.emoji,
-        label: btn.dataset.mood,
-        value: index + 1
-      };
-    });
-  });
 }
 
 function setupPackageSelectors() {
   const pkgCards = document.querySelectorAll(".pricelist-card");
   pkgCards.forEach((card) => {
     card.addEventListener("click", () => {
-      pkgCards.forEach(c => c.classList.remove("is-selected"));
+      pkgCards.forEach((c) => c.classList.remove("is-selected"));
       card.classList.add("is-selected");
       selectedReadingPackage = card.dataset.pkg || "3 Cards (Rp 10.000)";
     });
   });
 }
 
-async function handleSaveJournal() {
-  if (!currentDrawnCard) {
-    alert("Please draw your daily Tarot card first.");
-    return;
-  }
-
-  const text = journalInput.value.trim();
-  if (!text) {
-    alert("Please write a few reflection sentences before saving.");
-    return;
-  }
-
-  btnSaveJournal.disabled = true;
-  btnSaveJournal.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
-
-  try {
-    const res = await window.ArcanaJournal.saveJournalEntry(currentUser, {
-      card: currentDrawnCard,
-      mood: selectedMood,
-      journalText: text,
-      customerCode: generatedCustomerCode
-    });
-
-    if (res.success) {
-      journalSaveStatus.textContent = `✅ Reflection saved (${res.storage})`;
-      journalSaveStatus.classList.add("text-[#ffd66b]");
-      setTimeout(() => { journalSaveStatus.textContent = ""; }, 4000);
-    }
-  } catch (err) {
-    alert("Failed to save journal entry: " + err.message);
-  } finally {
-    btnSaveJournal.disabled = false;
-    btnSaveJournal.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>Save Daily Reflection</span>`;
-  }
-}
-
 function openWhatsAppModal() {
   if (!window.ArcanaWhatsApp) return;
   generatedCustomerCode = window.ArcanaWhatsApp.generateCustomerCode();
   displayCustomerCode.textContent = generatedCustomerCode;
-  
+
   const pkgDisplay = document.getElementById("displaySelectedPackage");
   if (pkgDisplay) {
     pkgDisplay.textContent = selectedReadingPackage;
@@ -263,97 +248,9 @@ function executeWARedirect() {
 function copyCustomerCodeToClipboard() {
   if (generatedCustomerCode) {
     navigator.clipboard.writeText(generatedCustomerCode);
-    btnCopyCode.innerHTML = `<i class="fa-solid fa-check text-[#ffd66b]"></i> Copied!`;
+    btnCopyCode.innerHTML = `<i class="fa-solid fa-check text-[#ffd66b]"></i> ${t("waCopied")}`;
     setTimeout(() => {
-      btnCopyCode.innerHTML = `<i class="fa-regular fa-copy mr-1"></i> Copy Code`;
+      btnCopyCode.innerHTML = `<i class="fa-regular fa-copy mr-1"></i> ${t("waCopy")}`;
     }, 2000);
   }
-}
-
-async function openHistoryDrawer() {
-  if (!window.ArcanaJournal) return;
-  historyModal.classList.remove("hidden");
-  historyListContainer.innerHTML = `<div class="text-center py-8 text-[#cdb8e3]"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><p class="text-xs">Loading reflection history...</p></div>`;
-
-  const journals = await window.ArcanaJournal.getUserJournals(currentUser);
-  
-  if (!journals || journals.length === 0) {
-    historyListContainer.innerHTML = `
-      <div class="text-center py-12 space-y-3">
-        <i class="fa-solid fa-book-open text-3xl text-[#cdb8e3]/50"></i>
-        <p class="text-sm text-[#cdb8e3]">No journal reflections found yet.</p>
-        <p class="text-xs text-[#cdb8e3]/70">Draw your daily card and record your reflection above.</p>
-      </div>`;
-    return;
-  }
-
-  historyListContainer.innerHTML = journals.map(item => `
-    <div class="p-4 rounded-2xl bg-[#1d1628]/80 border border-[#cdb8e3]/30 space-y-3">
-      <div class="flex items-center justify-between border-b border-[#cdb8e3]/20 pb-2">
-        <span class="text-[11px] font-mono text-[#ffd66b]">${item.date || (item.createdAt ? item.createdAt.split('T')[0] : '')}</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#3a2358] text-[#ffd66b] font-medium border border-[#cdb8e3]/30">
-          ${item.mood ? item.mood.emoji + ' ' + item.mood.label : '🌿 Reflective'}
-        </span>
-      </div>
-
-      <div class="flex items-start space-x-3">
-        <img src="${item.card.image}" onerror="this.onerror=null; if(window.ArcanaTarotApi) this.src=window.ArcanaTarotApi.generateTarotCardSVG('${item.card.name.replace(/'/g, "\\'")}', ${item.card.isReversed || item.card.orientation === 'reversed'});" class="w-12 h-20 object-cover rounded-lg border border-[#ffd66b]/30 shrink-0 ${item.card.orientation === 'reversed' ? 'rotate-180' : ''}">
-        <div class="space-y-1 flex-grow">
-          <h4 class="text-sm font-bold text-[#ffd66b]">${item.card.name}</h4>
-          <span class="text-[10px] text-[#cdb8e3] block">${item.card.orientationLabel || item.card.orientation}</span>
-          <p class="text-xs text-[#cdb8e3] line-clamp-3 italic font-light">"${item.journalText}"</p>
-        </div>
-      </div>
-    </div>
-  `).join("");
-}
-
-async function handleGoogleAuth() {
-  if (!window.ArcanaFirebase || !window.ArcanaFirebase.auth) {
-    showAuthError("⚠️ Firebase belum terhubung! Masukkan kredensial Firebase di js/config/firebase.js.");
-    return;
-  }
-  try {
-    await window.ArcanaFirebase.auth.signInWithPopup(window.ArcanaFirebase.googleProvider);
-    authModal.classList.add("hidden");
-  } catch (err) {
-    if (err.code === "auth/unauthorized-domain") {
-      showAuthError("❌ Domain belum di-authorize! Tambahkan domain website ini di Firebase Console -> Authentication -> Settings -> Authorized domains.");
-    } else if (err.code === "auth/operation-not-allowed") {
-      showAuthError("❌ Google Sign-In belum diaktifkan di Firebase Console -> Authentication -> Sign-in method.");
-    } else {
-      showAuthError("Google Sign-In failed: " + err.message);
-    }
-  }
-}
-
-async function handleEmailAuth(e) {
-  e.preventDefault();
-  if (!window.ArcanaFirebase || !window.ArcanaFirebase.auth) {
-    showAuthError("⚠️ Firebase belum terhubung! Masukkan kredensial Firebase di js/config/firebase.js.");
-    return;
-  }
-  const email = authEmail.value;
-  const password = authPassword.value;
-
-  try {
-    await window.ArcanaFirebase.auth.signInWithEmailAndPassword(email, password);
-    authModal.classList.add("hidden");
-  } catch (loginErr) {
-    try {
-      await window.ArcanaFirebase.auth.createUserWithEmailAndPassword(email, password);
-      authModal.classList.add("hidden");
-    } catch (regErr) {
-      if (regErr.code === "auth/operation-not-allowed") {
-        showAuthError("❌ Email/Password auth belum diaktifkan di Firebase Console -> Authentication -> Sign-in method.");
-      } else {
-        showAuthError("Authentication failed: " + regErr.message);
-      }
-    }
-  }
-}
-
-function showAuthError(msg) {
-  authErrorMsg.textContent = msg;
-  authErrorMsg.classList.remove("hidden");
 }
